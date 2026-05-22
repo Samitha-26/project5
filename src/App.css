@@ -1,0 +1,280 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  min-height: 100vh;
+}
+
+/* Main Container */
+.container{
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+/* Card */
+.card{
+  width: 100%;
+  max-width: 420px;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  border-radius: 24px;
+  padding: 35px 30px;
+
+  text-align: center;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.3);
+
+  transition: 0.3s;
+}
+
+.card:hover{
+  transform: translateY(-5px);
+}
+
+/* Delivery Image */
+.delivery-image{
+  width: 110px;
+  margin-bottom: 18px;
+}
+
+/* Heading */
+.card h2{
+  color: white;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+/* Details */
+.details p{
+  background: rgba(255,255,255,0.08);
+
+  padding: 14px;
+  border-radius: 12px;
+
+  margin-bottom: 15px;
+
+  color: #e2e8f0;
+  text-align: left;
+  font-size: 16px;
+}
+
+.details strong{
+  color: #38bdf8;
+  margin-right: 5px;
+}
+
+/* Buttons */
+.open-btn,
+.save-btn,
+.close-btn{
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 12px 18px;
+
+  color: white;
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+/* Add Button */
+.open-btn{
+  width: 100%;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+}
+
+.open-btn:hover{
+  transform: scale(1.03);
+}
+
+/* Save Button */
+.save-btn{
+  flex: 1;
+
+  background: linear-gradient(
+    135deg,
+    #16a34a,
+    #22c55e
+  );
+}
+
+.save-btn:hover{
+  transform: scale(1.03);
+}
+
+/* Cancel Button */
+.close-btn{
+  flex: 1;
+
+  background: linear-gradient(
+    135deg,
+    #dc2626,
+    #ef4444
+  );
+}
+
+.close-btn:hover{
+  transform: scale(1.03);
+}
+
+/* Modal */
+.modal{
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.6);
+
+  backdrop-filter: blur(5px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Modal Content */
+.modal-content{
+  width: 100%;
+  max-width: 380px;
+
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  animation: popup 0.3s ease;
+}
+
+/* Animation */
+@keyframes popup{
+
+  from{
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Modal Heading */
+.modal-content h3{
+  text-align: center;
+  color: #0f172a;
+}
+
+/* Inputs */
+.modal-content input,
+.modal-content select{
+  width: 100%;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  border: 1px solid #cbd5e1;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.modal-content input:focus,
+.modal-content select:focus{
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* Button Group */
+.button-group{
+  display: flex;
+  gap: 12px;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+
+  .card{
+    max-width: 380px;
+  }
+
+  .card h2{
+    font-size: 24px;
+  }
+}
+
+@media(max-width: 425px){
+
+  .card{
+    padding: 28px 22px;
+  }
+
+  .delivery-image{
+    width: 95px;
+  }
+
+  .details p{
+    font-size: 15px;
+  }
+
+  .button-group{
+    flex-direction: column;
+  }
+
+  .save-btn,
+  .close-btn{
+    width: 100%;
+  }
+}
+
+@media(max-width: 375px){
+
+  .card h2{
+    font-size: 22px;
+  }
+
+  .details p{
+    font-size: 14px;
+  }
+
+  .modal-content{
+    padding: 22px;
+  }
+}
